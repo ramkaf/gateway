@@ -25,7 +25,6 @@ describe('application configuration', () => {
       nodeEnv: EEnvironment.Development,
       name: 'boilerplate',
       port: 3000,
-      apiPrefix: '',
       corsOrigins: ['*'],
       workingDirectory: process.cwd(),
     });
@@ -38,19 +37,17 @@ describe('application configuration', () => {
     expect(configure().port).toBe(0);
   });
 
-  it('resolves and trims CORS origins and permits an empty API prefix', () => {
+  it('resolves and trims CORS origins', () => {
     vi.stubEnv('FRONTEND_DOMAIN', 'http://localhost:5173');
     expect(configure().corsOrigins).toEqual(['http://localhost:5173']);
     vi.stubEnv(
       'APP_CORS_ORIGINS',
       'http://localhost:5173, https://example.com, ',
     );
-    vi.stubEnv('API_PREFIX', '');
     expect(configure().corsOrigins).toEqual([
       'http://localhost:5173',
       'https://example.com',
     ]);
-    expect(configure().apiPrefix).toBe('');
   });
 
   it.each(['3000abc', '1.5', '-1', '65536', '', ' '])(

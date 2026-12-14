@@ -10,4 +10,7 @@ export interface IAppConfig {
   corsOrigins: string[];
   port: number;
   apiPrefix: string;
+  swaggerPath: string;
+  swaggerVersion: string;
+  swaggerEnabled: boolean;
 }

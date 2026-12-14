@@ -6,11 +6,12 @@ import {
   MinioModule,
   type MinioConfig,
   type RedisConfig,
+  type GrpcConfig,
 } from '@libs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AppController } from './app.controller.ts';
 import { AppService } from './app.service.ts';
-import { PrismaModule } from '@libs/prisma';
+import { WorkflowClientModule } from '@afra/service-wire';
 
 @Module({
   imports: [
@@ -41,7 +42,13 @@ import { PrismaModule } from '@libs/prisma';
       useFactory: (config: ConfigService) =>
         config.getOrThrow<MinioConfig>('minio'),
     }),
-    PrismaModule,
+    WorkflowClientModule.registerAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => ({
+        url: config.getOrThrow<GrpcConfig>('grpc').workflowUrl,
+      }),
+    }),
   ],
   controllers: [AppController],
   providers: [AppService],

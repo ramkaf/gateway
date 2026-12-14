@@ -1,5 +1,6 @@
 import {
   IsEnum,
+  IsIn,
   IsInt,
   IsOptional,
   IsString,
@@ -53,4 +54,16 @@ export class EnvironmentVariablesValidator {
   @IsString()
   @IsOptional()
   API_PREFIX?: string;
+
+  @IsString()
+  @IsOptional()
+  SWAGGER_PATH?: string;
+
+  @IsString()
+  @IsOptional()
+  SWAGGER_VERSION?: string;
+
+  @IsIn(['true', 'false'])
+  @IsOptional()
+  SWAGGER_ENABLED?: string;
 }
