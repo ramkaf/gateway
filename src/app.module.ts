@@ -4,13 +4,20 @@ import {
   RabbitMQModule,
   RedisModule,
   MinioModule,
+  MINIO_STORAGE,
+  REDIS_CONNECTIONS,
+  RabbitMQService,
+  type IMinioStorage,
+  type RedisConnections,
   type MinioConfig,
   type RedisConfig,
+  type GrpcConfig,
 } from '@libs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AppController } from './app.controller.ts';
 import { AppService } from './app.service.ts';
-import { PrismaModule } from '@libs/prisma';
+import { WorkflowClientModule } from '@afra/service-wire';
+import { HealthModule } from '@afra/health-check';
 
 @Module({
   imports: [
@@ -41,7 +48,29 @@ import { PrismaModule } from '@libs/prisma';
       useFactory: (config: ConfigService) =>
         config.getOrThrow<MinioConfig>('minio'),
     }),
-    PrismaModule,
+    HealthModule.forRootAsync({
+      transports: { http: { enabled: true } },
+      inject: [REDIS_CONNECTIONS, MINIO_STORAGE, RabbitMQService],
+      useFactory: (
+        redis: RedisConnections,
+        minio: IMinioStorage,
+        rabbitmq: RabbitMQService,
+      ) => ({
+        service: 'boilerplate-rest',
+        checks: {
+          redis: { type: 'redis', connection: redis.db() },
+          minio: { type: 'minio', connection: minio },
+          rabbitmq: { type: 'rabbitmq', connection: rabbitmq },
+        },
+      }),
+    }),
+    WorkflowClientModule.registerAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => ({
+        url: config.getOrThrow<GrpcConfig>('grpc').workflowUrl,
+      }),
+    }),
   ],
   controllers: [AppController],
   providers: [AppService],

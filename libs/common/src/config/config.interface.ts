@@ -5,9 +5,11 @@ export interface IAppConfig {
   nodeEnv: EEnvironment;
   name: string;
   workingDirectory: string;
-  frontendDomain?: string;
   backendDomain: string;
   corsOrigins: string[];
   port: number;
   apiPrefix: string;
+  swaggerPath: string;
+  swaggerVersion: string;
+  swaggerEnabled: boolean;
 }

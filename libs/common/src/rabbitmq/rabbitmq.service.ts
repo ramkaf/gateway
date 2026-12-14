@@ -79,6 +79,13 @@ export class RabbitMQService
   async initialize(): Promise<void> {
     await this.connection.connected();
   }
+  checkHealth(): Promise<void> {
+    const session = this.connection.current;
+    if (this.connection.isClosing || !session || session.closed || session.blocked) {
+      return Promise.reject(new Error('RABBITMQ_UNHEALTHY'));
+    }
+    return Promise.resolve();
+  }
   async send(
     queue: string,
     data: unknown,
