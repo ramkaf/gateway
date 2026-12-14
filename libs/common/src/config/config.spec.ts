@@ -9,7 +9,6 @@ describe('application configuration', () => {
       'APP_NAME',
       'APP_PORT',
       'PORT',
-      'FRONTEND_DOMAIN',
       'BACKEND_DOMAIN',
       'APP_CORS_ORIGINS',
       'API_PREFIX',
@@ -38,8 +37,6 @@ describe('application configuration', () => {
   });
 
   it('resolves and trims CORS origins', () => {
-    vi.stubEnv('FRONTEND_DOMAIN', 'http://localhost:5173');
-    expect(configure().corsOrigins).toEqual(['http://localhost:5173']);
     vi.stubEnv(
       'APP_CORS_ORIGINS',
       'http://localhost:5173, https://example.com, ',

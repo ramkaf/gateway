@@ -37,14 +37,6 @@ export class EnvironmentVariablesValidator {
     protocols: ['http', 'https'],
   })
   @IsOptional()
-  FRONTEND_DOMAIN?: string;
-
-  @IsUrl({
-    require_tld: false,
-    require_protocol: true,
-    protocols: ['http', 'https'],
-  })
-  @IsOptional()
   BACKEND_DOMAIN?: string;
 
   @IsString()

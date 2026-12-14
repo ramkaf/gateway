@@ -19,6 +19,7 @@ export interface StoredMinioObject {
 
 export interface IMinioStorage {
   readonly bucket: string;
+  checkHealth(): Promise<void>;
   uploadStream(
     objectKey: string,
     stream: Readable,

@@ -16,7 +16,7 @@ export class AppController {
     return 'access-token';
   }
   @Get('/refresh-token')
-  @ApiBearerAuth('refresh_token')
+  @ApiBearerAuth('refresh-token')
   refreshToken(): string {
     return 'refresh-token';
   }

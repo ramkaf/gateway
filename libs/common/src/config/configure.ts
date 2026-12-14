@@ -10,10 +10,9 @@ export const configure = registerAs('app', (): IAppConfig => {
     nodeEnv: env.NODE_ENV ?? EEnvironment.Development,
     name: env.APP_NAME ?? 'boilerplate',
     workingDirectory: process.cwd(),
-    frontendDomain: env.FRONTEND_DOMAIN,
     backendDomain:
       env.BACKEND_DOMAIN ?? `http://localhost:${env.APP_PORT ?? env.PORT ?? 3000}`,
-    corsOrigins: (env.APP_CORS_ORIGINS || env.FRONTEND_DOMAIN || '*')
+    corsOrigins: (env.APP_CORS_ORIGINS || '*')
       .split(',')
       .map((origin) => origin.trim())
       .filter((origin) => origin.length > 0),

@@ -16,6 +16,12 @@ export class MinioStorageService implements IMinioStorage {
 
   constructor(private readonly connection: MinioConnectionService) {}
 
+  async checkHealth(): Promise<void> {
+    if (!(await this.client.bucketExists(this.bucket))) {
+      throw new Error('MINIO_BUCKET_NOT_FOUND');
+    }
+  }
+
   get bucket(): string {
     return this.connection.bucket;
   }

@@ -20,10 +20,8 @@ invalid variable names if validation fails.
 - `APP_NAME`: defaults to `boilerplate`.
 - `APP_PORT` / `PORT`: integer from 0 to 65535; `APP_PORT` takes precedence,
   followed by `PORT`, then 3000. Port 0 requests an available port.
-- `FRONTEND_DOMAIN`: optional HTTP(S) URL; used as the CORS fallback.
 - `BACKEND_DOMAIN`: HTTP(S) URL; defaults to `http://localhost`.
-- `APP_CORS_ORIGINS`: comma-separated origins; defaults to `FRONTEND_DOMAIN`
-  or `*`. An explicit `*` allows all origins.
+- `APP_CORS_ORIGINS`: comma-separated origins; defaults to `*`. An explicit `*` allows all origins.
 - `API_PREFIX`: defaults to `api`; an empty value disables the prefix.
 
 The default application route is `GET /api`. `workingDirectory` is resolved
